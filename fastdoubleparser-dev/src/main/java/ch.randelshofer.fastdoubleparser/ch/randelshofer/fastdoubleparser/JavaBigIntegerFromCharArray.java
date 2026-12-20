@@ -21,6 +21,9 @@ final class JavaBigIntegerFromCharArray extends AbstractBigIntegerParser {
             throws NumberFormatException {
         try {
             final int endIndex = AbstractNumberParser.checkBounds(str.length, offset, length);
+            if (offset >= endIndex) {
+                throw new NumberFormatException(SYNTAX_ERROR);
+            }
 
             // Parse optional sign
             // -------------------

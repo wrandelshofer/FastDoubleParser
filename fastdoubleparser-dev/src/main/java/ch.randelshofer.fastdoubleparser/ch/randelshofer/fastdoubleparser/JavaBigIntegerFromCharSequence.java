@@ -23,6 +23,9 @@ final class JavaBigIntegerFromCharSequence extends AbstractBigIntegerParser {
         try {
             int size = str.length();
             final int endIndex = AbstractNumberParser.checkBounds(size, offset, length);
+            if (offset >= endIndex) {
+                throw new NumberFormatException(SYNTAX_ERROR);
+            }
 
             // Parse optional sign
             // -------------------

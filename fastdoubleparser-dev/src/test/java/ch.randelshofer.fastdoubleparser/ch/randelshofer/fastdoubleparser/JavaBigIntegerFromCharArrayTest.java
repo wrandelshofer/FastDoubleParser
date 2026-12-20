@@ -6,6 +6,7 @@ package ch.randelshofer.fastdoubleparser;
 
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DynamicTest;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestFactory;
 
 import java.math.BigInteger;
@@ -18,6 +19,7 @@ import static ch.randelshofer.fastdoubleparser.BigIntegerTestDataFactory.createT
 import static ch.randelshofer.fastdoubleparser.VirtualCharSequence.toCharArray;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.DynamicTest.dynamicTest;
 
 public final class JavaBigIntegerFromCharArrayTest {
@@ -78,6 +80,12 @@ public final class JavaBigIntegerFromCharArrayTest {
                 .map(t -> dynamicTest(t.title(),
                         () -> test(t, u -> JavaBigIntegerParser.parseBigInteger(toCharArray(u.input()), u.charOffset(), u.charLength(), u.radix()))));
 
+    }
+
+    @Test
+    public void testParseBigIntegerEmptyInputThrowsNumberFormatException() {
+        assertThrows(NumberFormatException.class, () -> JavaBigIntegerParser.parseBigInteger(new char[0]));
+        assertThrows(NumberFormatException.class, () -> JavaBigIntegerParser.parseBigInteger(new char[0], 0, 0));
     }
 
     private void test(NumberTestDataSupplier s, Function<NumberTestData, BigInteger> f) {
